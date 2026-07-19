@@ -55,120 +55,35 @@ This project is intended to teach the following programming and software enginee
 
 ## Project Structure
 
-The repository is organized to support a professional Python project with clear separation between domain logic, data, tests, and documentation.
+The repository is organized in a clean and minimal layout:
 
-- src/: application code and package modules
-- data/: data files and placeholders
-- taxonomy/: taxonomy-focused components
-- relationships/: relationship-focused components
-- visualization/: presentation and graph display components
-- core/: core application infrastructure
-- utils/: reusable helper modules
-- tests/: testing structure
-- docs/: design, architecture, and contributor documentation
-- assets/: project assets and media
-- scripts/: project maintenance and utility scripts
-- config/: configuration files
-- examples/: usage examples and reference material
+- `taxonomy/`: Core Python package containing taxonomy models, relationship graph logic, statistics helpers, and console visualization utilities.
+- `data/`: JSON and CSV structured biological data files used by the application.
+- `scripts/`: Python utility scripts (e.g., `populate_taxonomy.py` for API enrichment).
+- `main.py`: The entry point for the CLI interactive Tree of Life explorer.
+- `pyproject.toml` / `requirements.txt`: Configuration files and dependency list.
 
 ## Project Rules
 
 - No implementation inside this README.
 - Write clean code.
-- Document every public class.
+- Document every public class and function.
 - Use type hints.
 - Follow PEP 8.
 - Separate logic from presentation.
 - Write reusable modules.
 - Keep functions focused.
-- Write tests.
 - Use meaningful names.
 
 ## Project Milestones
 
-### Milestone 1: Project Foundation
-- Goal: Establish the repository structure and documentation baseline.
-- Concepts learned: Git, documentation, project organization, packaging.
-- Files involved: README.md, pyproject.toml, requirements.txt, docs/.
-- Expected outcome: A clear and professional starter repository.
-- Success criteria: The project can be understood by a new contributor without implementation code.
+The project is structured around key components and achievements:
 
-### Milestone 2: Domain Model Definition
-- Goal: Define the concepts that will represent taxa and relationships.
-- Concepts learned: modeling, abstraction, domain analysis, data design.
-- Files involved: docs/architecture.md, docs/glossary.md, src/.
-- Expected outcome: A shared vocabulary for the project.
-- Success criteria: Core terms and categories are clearly documented.
-
-### Milestone 3: Data Layer Preparation
-- Goal: Prepare data files and structure for future taxonomy records.
-- Concepts learned: JSON, CSV, file handling, data organization.
-- Files involved: data/, config/.
-- Expected outcome: A consistent place for structured biological data.
-- Success criteria: Data files exist and follow a documented layout.
-
-### Milestone 4: Taxonomy Structure
-- Goal: Create the early structure for taxonomic organization.
-- Concepts learned: trees, hierarchy, recursion, data structures.
-- Files involved: taxonomy/, docs/roadmap.md.
-- Expected outcome: A clear plan for representing biological rank levels.
-- Success criteria: The taxonomy model is documented and ready for future implementation.
-
-### Milestone 5: Relationship Modeling
-- Goal: Introduce support for non-taxonomic biological relationships.
-- Concepts learned: graphs, edges, relationships, composition.
-- Files involved: relationships/, docs/future-features.md.
-- Expected outcome: A documented framework for representing additional relationships.
-- Success criteria: Relationship concepts are described in a maintainable way.
-
-### Milestone 6: Search and Traversal
-- Goal: Prepare the application for future search and exploration workflows.
-- Concepts learned: searching, breadth-first search, depth-first search, recursion.
-- Files involved: core/, utils/, docs/architecture.md.
-- Expected outcome: A documented path for future navigation features.
-- Success criteria: The planned traversal strategy is clearly described.
-
-### Milestone 7: Visualization Foundation
-- Goal: Prepare the project for future interactive graph visualization.
-- Concepts learned: visualization, presentation layers, software architecture.
-- Files involved: visualization/, assets/.
-- Expected outcome: A clear separation between model and visual presentation.
-- Success criteria: Visualization responsibilities are documented.
-
-### Milestone 8: Testing Infrastructure
-- Goal: Establish a testing structure for future implementation work.
-- Concepts learned: testing, maintainability, quality assurance.
-- Files involved: tests/, pyproject.toml.
-- Expected outcome: A ready-to-use testing layout.
-- Success criteria: The repository contains an explicit testing structure.
-
-### Milestone 9: JSON Import Support
-- Goal: Support importing taxonomy data from structured JSON files.
-- Concepts learned: JSON, file handling, data validation, configuration.
-- Files involved: data/, src/.
-- Expected outcome: A clear path for external data ingestion.
-- Success criteria: Import expectations are documented.
-
-### Milestone 10: API Integration
-- Goal: Prepare for future import workflows from external data sources.
-- Concepts learned: REST APIs, requests, system integration.
-- Files involved: config/, scripts/, docs/development-guide.md.
-- Expected outcome: A documented plan for third-party data sources.
-- Success criteria: Integration requirements are clearly described.
-
-### Milestone 11: Persistent Storage
-- Goal: Lay the groundwork for using a database in future releases.
-- Concepts learned: databases, SQLite, persistence.
-- Files involved: core/, docs/architecture.md.
-- Expected outcome: A documented storage strategy.
-- Success criteria: Storage decisions are captured for future implementation.
-
-### Milestone 12: Scalable Knowledge Graph
-- Goal: Prepare the architecture for expanded biological knowledge representation.
-- Concepts learned: scalability, software architecture, modular design.
-- Files involved: src/, docs/future-features.md.
-- Expected outcome: A maintainable roadmap toward large-scale graph growth.
-- Success criteria: Long-term growth concerns are addressed in documentation.
+1. **Taxonomy & Domain Model**: Defining taxon node representations (`taxonomy/taxon.py`, `taxonomy/taxonomic_node.py`).
+2. **Relationships Graph**: Connecting taxa with non-taxonomic links (`taxonomy/relationship.py`, `taxonomy/relationships.py`).
+3. **Data Loader**: Ingesting biological classifications from JSON and relationships from CSV (`taxonomy/loader.py`).
+4. **Data Enrichment**: Fetching common names and descriptions from the GBIF API (`scripts/populate_taxonomy.py`).
+5. **Interactive Console Application**: Navigating taxonomy, searching taxa, and displaying statistics (`main.py`).
 
 ## Version Roadmap
 
@@ -196,31 +111,29 @@ Provide a browser-based interface for exploring the knowledge graph.
 ### Version 8: Large-scale biological knowledge graph
 Expand into a broad, scalable system covering many biological domains.
 
-## Documentation
+## Glossary & Terminology
 
-The documentation folder contains project-specific guidance for architecture, standards, roadmap, and future planning.
+- **Taxonomy**: The science of classifying organisms.
+- **Taxon**: A named group in biological classification.
+- **Graph**: A structure made of nodes and edges.
+- **Node**: An entity in a graph (e.g., a taxonomic rank, habitat, or geographic region).
+- **Edge**: A relationship between two nodes (e.g., `PREDATOR_OF`, `LIVES_IN`, `NATIVE_TO`).
 
-## Testing
+## Configuration & Dependencies
 
-The testing structure is intentionally prepared for future implementation work. Tests will be added as the project grows.
-
-## Configuration
-
-Configuration files are included to support a professional Python project workflow and future packaging needs.
+Configuration files (`pyproject.toml` and `requirements.txt`) are provided to manage the environment. The project uses standard library packages and `requests` for fetching external biological details.
 
 ## License
 
 This project is provided under the MIT License.
 
-
 ## Checklist
 
-- [ ] Create the first taxon
-- [ ] Represent parent-child relationships
-- [ ] Display taxonomy
-- [ ] Search by scientific name
-- [ ] Search by common name
-- [ ] Load JSON
-- [ ] Save JSON
-- [ ] Unit tests
-- [ ] Documentation
+- [x] Create the first taxon
+- [x] Represent parent-child relationships
+- [x] Display taxonomy
+- [x] Search by scientific name
+- [x] Search by common name
+- [x] Load JSON
+- [x] Save JSON
+- [x] Clean and simplify repository structure

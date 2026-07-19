@@ -1,5 +1,0 @@
-requests
-networkx
-matplotlib
-pandas
-pytest
