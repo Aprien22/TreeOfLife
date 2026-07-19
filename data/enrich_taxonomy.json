@@ -1,0 +1,286 @@
+{
+    "scientific_name": "Eukarya",
+    "common_name": "Eukaryotes",
+    "rank": "Domain",
+    "rank_order": "0",
+    "description": "Domain of organisms whose cells contain a nucleus and membrane-bound organelles.",
+    "extinct": true,
+    "synonyms": [],
+    "children": [
+        {
+            "scientific_name": "Animalia",
+            "common_name": "Animals",
+            "rank": "Kingdom",
+            "rank_order": "1",
+            "description": "Multicellular eukaryotic organisms that obtain nutrients by consuming other organisms.",
+            "extinct": false,
+            "synonyms": [
+                "Metazoa"
+            ],
+            "children": [
+                {
+                    "scientific_name": "Chordata",
+                    "common_name": "Chordates",
+                    "rank": "Phylum",
+                    "rank_order": "2",
+                    "description": "Animals possessing a notochord during some stage of development.",
+                    "extinct": false,
+                    "synonyms": [
+                        "Dacentrurus phillipsii (Seeley, 1869)",
+                        "Appendicularia",
+                        "Larvacea"
+                    ],
+                    "children": [
+                        {
+                            "scientific_name": "Mammalia",
+                            "common_name": "Mammals",
+                            "rank": "Class",
+                            "rank_order": "3",
+                            "description": "Warm-blooded vertebrates with hair or fur and mammary glands that produce milk for their young.",
+                            "extinct": false,
+                            "synonyms": [
+                                "Protobradydae"
+                            ],
+                            "children": [
+                                {
+                                    "scientific_name": "Primates",
+                                    "common_name": "Primates",
+                                    "rank": "Order",
+                                    "rank_order": "4",
+                                    "description": "Warm-blooded vertebrates with hair or fur and mammary glands that produce milk for their young.",
+                                    "extinct": false,
+                                    "synonyms": [
+                                        "Ceciliolemuridae"
+                                    ],
+                                    "children": [],
+                                    "gbif_key": 798
+                                },
+                                {
+                                    "scientific_name": "Rodentia",
+                                    "common_name": "Rodents",
+                                    "rank": "Order",
+                                    "rank_order": "4",
+                                    "description": "Warm-blooded vertebrates with hair or fur and mammary glands that produce milk for their young.",
+                                    "extinct": true,
+                                    "synonyms": [],
+                                    "children": [],
+                                    "gbif_key": 1459
+                                },
+                                {
+                                    "scientific_name": "Carnivora",
+                                    "common_name": "Carnivorans",
+                                    "rank": "Order",
+                                    "rank_order": "4",
+                                    "description": "Placental mammals specialized for eating flesh.",
+                                    "extinct": false,
+                                    "synonyms": [],
+                                    "children": [
+                                        {
+                                            "scientific_name": "Canidae",
+                                            "common_name": "Canids",
+                                            "rank": "Family",
+                                            "rank_order": "5",
+                                            "description": "Dog-like carnivorans.",
+                                            "extinct": false,
+                                            "synonyms": [
+                                                "Cynodictis angustidens (Marsh, 1871)",
+                                                "Hesperocyon angustidens (Marsh, 1871)",
+                                                "Pseudocynodictis angustidens (Marsh, 1871)",
+                                                "Daphoenus angustidens (Marsh, 1871)",
+                                                "Amphicyon angustidens (Marsh, 1871)"
+                                            ],
+                                            "children": [
+                                                {
+                                                    "scientific_name": "Canis",
+                                                    "common_name": "Dogs and Wolves",
+                                                    "rank": "Genus",
+                                                    "rank_order": "6",
+                                                    "description": "Genus containing wolves, jackals, and coyotes.",
+                                                    "extinct": false,
+                                                    "synonyms": [
+                                                        "Sacalius Smith, 1839",
+                                                        "Lyciscus Smith, 1839",
+                                                        "Lupulus Gervais, 1855",
+                                                        "Schaeffia Hilzheimer, 1906",
+                                                        "Vulpicanis Blainville, 1837",
+                                                        "Simenia Gray, 1869",
+                                                        "Thos Oken, 1816",
+                                                        "Canix Linnaeus, 1768",
+                                                        "Oxygous Hodgson, 1841",
+                                                        "Neocyon Gray, 1869",
+                                                        "Dasycyon Krumbiegel, 1953",
+                                                        "Mamcanisus Herrera, 1899",
+                                                        "Jacalius Bourguignat, 1875",
+                                                        "Dieba Gray, 1869",
+                                                        "Chaon Smith, 1839",
+                                                        "Alopsis Rafinesque, 1815",
+                                                        "Alopedon Hilzheimer, 1906",
+                                                        "Oreocyon Krumbiegel, 1949",
+                                                        "Oxygonus Gistl, 1848",
+                                                        "Dimenia Trouessart, 1897"
+                                                    ],
+                                                    "children": [
+                                                        {
+                                                            "scientific_name": "Canis lupus",
+                                                            "common_name": "Wolf",
+                                                            "rank": "Species",
+                                                            "rank_order": "7",
+                                                            "description": "Large canine native to Eurasia and North America.",
+                                                            "extinct": false,
+                                                            "synonyms": [
+                                                                "Canis pambasileus Elliot, 1905",
+                                                                "Canis tundrarum Miller, 1912",
+                                                                "Lupus lupus Linnaeus, 1758",
+                                                                "Canis furlongi Hay, 1927",
+                                                                "Canis petrolei Stock, 1938",
+                                                                "Lupus gigas Townsend, 1850",
+                                                                "Canis nubilus Say, 1823"
+                                                            ],
+                                                            "children": [],
+                                                            "gbif_key": 5219173
+                                                        }
+                                                    ],
+                                                    "gbif_key": 5219142
+                                                }
+                                            ],
+                                            "gbif_key": 9701
+                                        }
+                                    ],
+                                    "gbif_key": 732
+                                },
+                                {
+                                    "scientific_name": "Lagomorpha",
+                                    "common_name": "Lagomorphs",
+                                    "rank": "Order",
+                                    "rank_order": "4",
+                                    "description": "Mammals containing rabbits, hares, and pikas.",
+                                    "extinct": false,
+                                    "synonyms": [
+                                        "Strenulagidae"
+                                    ],
+                                    "children": [
+                                        {
+                                            "scientific_name": "Leporidae",
+                                            "common_name": "Rabbits and Hares",
+                                            "rank": "Family",
+                                            "rank_order": "5",
+                                            "description": "Family of rabbits and hares.",
+                                            "extinct": false,
+                                            "synonyms": [
+                                                "Leporinorum"
+                                            ],
+                                            "children": [
+                                                {
+                                                    "scientific_name": "Oryctolagus",
+                                                    "common_name": "European Rabbits",
+                                                    "rank": "Genus",
+                                                    "rank_order": "6",
+                                                    "description": "Genus containing the European rabbit.",
+                                                    "extinct": false,
+                                                    "synonyms": [
+                                                        "Oryctolagus Liljeborg, 1871",
+                                                        "Onyctolagus",
+                                                        "Oryctalagus"
+                                                    ],
+                                                    "children": [
+                                                        {
+                                                            "scientific_name": "Oryctolagus cuniculus",
+                                                            "common_name": "Rabbit",
+                                                            "rank": "Species",
+                                                            "rank_order": "7",
+                                                            "description": "Species of rabbit common in Europe and widely introduced elsewhere.",
+                                                            "extinct": false,
+                                                            "synonyms": [
+                                                                "Oryctolagus cuniculus borkumensis",
+                                                                "Oryctogalus fodiens",
+                                                                "Oryctolagus cnossius"
+                                                            ],
+                                                            "children": [],
+                                                            "gbif_key": 2436940
+                                                        }
+                                                    ],
+                                                    "gbif_key": 2436939
+                                                }
+                                            ],
+                                            "gbif_key": 9379
+                                        }
+                                    ],
+                                    "gbif_key": 785
+                                }
+                            ],
+                            "gbif_key": 359
+                        }
+                    ],
+                    "gbif_key": 44
+                },
+                {
+                    "scientific_name": "Annelida",
+                    "common_name": "Segmented Worms",
+                    "rank": "Phylum",
+                    "rank_order": "2",
+                    "description": "Segmented worms including earthworms and leeches.",
+                    "extinct": true,
+                    "synonyms": [],
+                    "children": [],
+                    "gbif_key": 42
+                },
+                {
+                    "scientific_name": "Nematoda",
+                    "common_name": "Roundworms",
+                    "rank": "Phylum",
+                    "rank_order": "2",
+                    "description": "Roundworms with elongated cylindrical bodies.",
+                    "extinct": false,
+                    "synonyms": [
+                        "Nemathelminthes"
+                    ],
+                    "children": [],
+                    "gbif_key": 5967481
+                }
+            ],
+            "gbif_key": 1
+        },
+        {
+            "scientific_name": "Plantae",
+            "common_name": "Plants",
+            "rank": "Kingdom",
+            "rank_order": "1",
+            "description": "Photosynthetic multicellular eukaryotes.",
+            "extinct": false,
+            "synonyms": [],
+            "children": [],
+            "gbif_key": 6
+        },
+        {
+            "scientific_name": "Fungi",
+            "common_name": "Fungi",
+            "rank": "Kingdom",
+            "rank_order": "1",
+            "description": "Kingdom of organisms including mushrooms, molds, and yeasts.",
+            "extinct": false,
+            "synonyms": [],
+            "children": [],
+            "gbif_key": 5
+        },
+        {
+            "scientific_name": "Protista",
+            "common_name": "Protists",
+            "rank": "Kingdom",
+            "rank_order": "1",
+            "description": "A diverse group of mostly unicellular eukaryotic organisms.",
+            "extinct": true,
+            "synonyms": [],
+            "children": []
+        },
+        {
+            "scientific_name": "Monera",
+            "common_name": "Monerans",
+            "rank": "Kingdom",
+            "rank_order": "1",
+            "description": "Historical kingdom of prokaryotic organisms. It is no longer recognized in modern biological classification.",
+            "extinct": true,
+            "synonyms": [],
+            "children": []
+        }
+    ]
+}

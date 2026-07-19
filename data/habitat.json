@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Temperate Forest",
+    "biome": "Temperate Deciduous",
+    "description": "A forest in a temperate region, characterized by trees that drop their leaves annually."
+  },
+  {
+    "name": "African Savanna",
+    "biome": "Tropical Grassland",
+    "description": "A grassy plain in tropical and subtropical regions, with few trees."
+  },
+  {
+    "name": "Ocean",
+    "biome": "Marine",
+    "description": "A very large expanse of sea, in particular, each of the main areas of saline water."
+  }
+]

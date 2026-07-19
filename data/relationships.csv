@@ -1,0 +1,12 @@
+source,target,relationship,description
+Canis lupus,Oryctolagus cuniculus,PREDATOR_OF,Wolves hunt rabbits for food.
+Canis lupus,Temperate Forest,LIVES_IN,Wolves reside in temperate forest habitats.
+Oryctolagus cuniculus,Temperate Forest,LIVES_IN,Rabbits reside in temperate forest habitats.
+Canis lupus,France,NATIVE_TO,Wolves are native to the vast wilderness of Eurasia.
+Canis lupus,North America,NATIVE_TO,Wolves are native to North America.
+Oryctolagus cuniculus,Europe,NATIVE_TO,European rabbits are native to southwestern Europe.
+Plantae,Temperate Forest,LIVES_IN,Plants are primary producers in temperate forests.
+Plantae,African Savanna,LIVES_IN,Grasses and acacia trees dominate the savanna.
+Annelida,Temperate Forest,LIVES_IN,Earthworms live in the soil of temperate forests.
+Chordata,Ocean,LIVES_IN,Fish and marine mammals live in the ocean.
+Oryctolagus cuniculus,Canis lupus,PREY_OF,Rabbits are a food source for wolves.

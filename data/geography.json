@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Australia",
+    "continent": "Oceania",
+    "country_code": "AU",
+    "description": ""
+  },
+  {
+    "name": "Madagascar",
+    "continent": "Africa",
+    "country_code": "MG",
+    "description": ""
+  },
+  {
+    "name": "France",
+    "continent": "Europe",
+    "country_code": "FR",
+    "description": "Continent located entirely in the Northern Hemisphere and mostly in the Eastern Hemisphere."
+  },
+  {
+    "name": "Canada",
+    "continent": "North America",
+    "country_code": "CA",
+    "description": "Continent entirely within the Northern Hemisphere and almost all within the Western Hemisphere."
+  }
+]

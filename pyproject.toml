@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tree-of-life"
+version = "0.1.0"
+description = "An interactive knowledge graph of biological classification."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Tree of Life Contributors" }]
+dependencies = [
+  "requests",
+  "networkx",
+  "matplotlib",
+  "pandas",
+  "pytest"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

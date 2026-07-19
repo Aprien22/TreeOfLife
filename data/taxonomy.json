@@ -1,0 +1,214 @@
+{
+    "scientific_name": "Eukarya",
+    "common_name": "Eukaryotes",
+    "rank": "Domain",
+    "rank_order": "0",
+    "description": "Domain of organisms whose cells contain a nucleus and membrane-bound organelles.",
+    "extinct": true,
+    "synonyms": [],
+    "children": [
+        {
+            "scientific_name": "Animalia",
+            "common_name": "Animals",
+            "rank": "Kingdom",
+            "rank_order": "1",
+            "description": "Multicellular eukaryotic organisms that obtain nutrients by consuming other organisms.",
+            "extinct": false,
+            "synonyms": [
+                "Metazoa"
+            ],
+            "children": [
+                {
+                    "scientific_name": "Chordata",
+                    "common_name": "Chordates",
+                    "rank": "Phylum",
+                    "rank_order": "2",
+                    "description": "Animals possessing a notochord during some stage of development.",
+                    "extinct": false,
+                    "synonyms": [],
+                    "children": [
+                        {
+                            "scientific_name": "Mammalia",
+                            "common_name": "Mammals",
+                            "rank": "Class",
+                            "rank_order": "3",
+                            "description": "Warm-blooded vertebrates with hair or fur and mammary glands that produce milk for their young.",
+                            "extinct": false,
+                            "synonyms": [],
+                            "children": [
+                                {
+                                    "scientific_name": "Primates",
+                                    "common_name": "Primates",
+                                    "rank": "Order",
+                                    "rank_order": "4",
+                                    "description": "Warm-blooded vertebrates with hair or fur and mammary glands that produce milk for their young.",
+                                    "extinct": false,
+                                    "synonyms": [],
+                                    "children": []
+                                },
+                                {
+                                    "scientific_name": "Rodentia",
+                                    "common_name": "Rodents",
+                                    "rank": "Order",
+                                    "rank_order": "4",
+                                    "description": "Warm-blooded vertebrates with hair or fur and mammary glands that produce milk for their young.",
+                                    "extinct": true,
+                                    "synonyms": [],
+                                    "children": []
+                                },
+                                {
+                                    "scientific_name": "Carnivora",
+                                    "common_name": "Carnivorans",
+                                    "rank": "Order",
+                                    "rank_order": "4",
+                                    "description": "Placental mammals specialized for eating flesh.",
+                                    "extinct": false,
+                                    "synonyms": [],
+                                    "children": [
+                                        {
+                                            "scientific_name": "Canidae",
+                                            "common_name": "Canids",
+                                            "rank": "Family",
+                                            "rank_order": "5",
+                                            "description": "Dog-like carnivorans.",
+                                            "extinct": false,
+                                            "synonyms": [],
+                                            "children": [
+                                                {
+                                                    "scientific_name": "Canis",
+                                                    "common_name": "Dogs and Wolves",
+                                                    "rank": "Genus",
+                                                    "rank_order": "6",
+                                                    "description": "Genus containing wolves, jackals, and coyotes.",
+                                                    "extinct": false,
+                                                    "synonyms": [],
+                                                    "children": [
+                                                        {
+                                                            "scientific_name": "Canis lupus",
+                                                            "common_name": "Wolf",
+                                                            "rank": "Species",
+                                                            "rank_order": "7",
+                                                            "description": "Large canine native to Eurasia and North America.",
+                                                            "extinct": false,
+                                                            "synonyms": [],
+                                                            "children": []
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "scientific_name": "Lagomorpha",
+                                    "common_name": "Lagomorphs",
+                                    "rank": "Order",
+                                    "rank_order": "4",
+                                    "description": "Mammals containing rabbits, hares, and pikas.",
+                                    "extinct": false,
+                                    "synonyms": [],
+                                    "children": [
+                                        {
+                                            "scientific_name": "Leporidae",
+                                            "common_name": "Rabbits and Hares",
+                                            "rank": "Family",
+                                            "rank_order": "5",
+                                            "description": "Family of rabbits and hares.",
+                                            "extinct": false,
+                                            "synonyms": [],
+                                            "children": [
+                                                {
+                                                    "scientific_name": "Oryctolagus",
+                                                    "common_name": "European Rabbits",
+                                                    "rank": "Genus",
+                                                    "rank_order": "6",
+                                                    "description": "Genus containing the European rabbit.",
+                                                    "extinct": false,
+                                                    "synonyms": [],
+                                                    "children": [
+                                                        {
+                                                            "scientific_name": "Oryctolagus cuniculus",
+                                                            "common_name": "Rabbit",
+                                                            "rank": "Species",
+                                                            "rank_order": "7",
+                                                            "description": "Species of rabbit common in Europe and widely introduced elsewhere.",
+                                                            "extinct": false,
+                                                            "synonyms": [],
+                                                            "children": []
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "scientific_name": "Annelida",
+                    "common_name": "Segmented Worms",
+                    "rank": "Phylum",
+                    "rank_order": "2",
+                    "description": "Segmented worms including earthworms and leeches.",
+                    "extinct": true,
+                    "synonyms": [],
+                    "children": []
+                },
+                {
+                    "scientific_name": "Nematoda",
+                    "common_name": "Roundworms",
+                    "rank": "Phylum",
+                    "rank_order": "2",
+                    "description": "Roundworms with elongated cylindrical bodies.",
+                    "extinct": false,
+                    "synonyms": [
+                        "Nemathelminthes"
+                    ],
+                    "children": []
+                }
+            ]
+        },
+        {
+            "scientific_name": "Plantae",
+            "common_name": "Plants",
+            "rank": "Kingdom",
+            "rank_order": "1",
+            "description": "Photosynthetic multicellular eukaryotes.",
+            "extinct": false,
+            "synonyms": [],
+            "children": []
+        },
+        {
+            "scientific_name": "Fungi",
+            "common_name": "Fungi",
+            "rank": "Kingdom",
+            "rank_order": "1",
+            "description": "Kingdom of organisms including mushrooms, molds, and yeasts.",
+            "extinct": false,
+            "synonyms": [],
+            "children": []
+        },
+        {
+            "scientific_name": "Protista",
+            "common_name": "Protists",
+            "rank": "Kingdom",
+            "rank_order": "1",
+            "description": "A diverse group of mostly unicellular eukaryotic organisms.",
+            "extinct": true,
+            "synonyms": [],
+            "children": []
+        },
+        {
+            "scientific_name": "Monera",
+            "common_name": "Monerans",
+            "rank": "Kingdom",
+            "rank_order": "1",
+            "description": "Historical kingdom of prokaryotic organisms. It is no longer recognized in modern biological classification.",
+            "extinct": true,
+            "synonyms": [],
+            "children": []
+        }
+    ]
+}

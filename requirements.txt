@@ -1,0 +1,7 @@
+# Project dependencies for future implementation.
+
+requests
+networkx
+matplotlib
+pandas
+pytest
