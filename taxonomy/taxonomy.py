@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from taxonomy.taxon import Taxon
+from .taxon import Taxon
 
 class Taxonomy:
     """Represents a complete taxonomy tree rooted at a single taxon."""
@@ -130,17 +130,17 @@ class Taxonomy:
 
         return first_taxon.parent == second_taxon.parent
 
-    def is_ancestor(self, first_taxon: Taxon, second_taxon: Taxon) -> bool:
+    def is_ancestor(self, taxon: Taxon, target_taxon: Taxon) -> bool:
         """Return True if the first taxon is an ancestor of the second taxon."""
-        if first_taxon is None or second_taxon is None:
+        if taxon is None or target_taxon is None:
             return False
 
-        if first_taxon.rank_order > second_taxon.rank_order:
+        if taxon.rank_order > target_taxon.rank_order:
             return False
 
-        current = second_taxon
+        current = target_taxon
         while current is not None:
-            if current == first_taxon:
+            if current == taxon:
                 return True
             current = current.parent
 

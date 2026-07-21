@@ -1,12 +1,29 @@
-from taxonomy.taxonomic_node import TaxonomicNode
+from .taxonomic_node import TaxonomicNode
 
 
 class Taxon(TaxonomicNode):
     """Represents a single biological classification unit in the taxonomy tree."""
 
-    def __init__(self, scientific_name: str, common_name: str = "", rank: str = "", rank_order: int | None = None, description: str = "", extinct: bool = False, synonyms: list | None = None, parent: "Taxon | None" = None) -> None:
-        """Initialize a taxon with its basic biological and hierarchical data."""
-        super().__init__(name=scientific_name)  # sets self.name and self.relationships
+    def __init__(
+            self,
+            id: int | None = None, 
+            col_id: str | None = None, 
+            parent_id: int | None = None, 
+            scientific_name: str = "", 
+            common_name: str = "", 
+            rank: str = "", 
+            rank_order: int | None = None, 
+            description: str = "", 
+            extinct: bool = False, 
+            synonyms: list | None = None, 
+            parent: "Taxon | None" = None
+        ) -> None:
+        
+        super().__init__(name=scientific_name)
+
+        self.id = id
+        self.col_id = col_id
+        self.parent_id = parent_id
         self.scientific_name = scientific_name
         self.common_name = common_name
         self.rank = rank
@@ -23,6 +40,9 @@ class Taxon(TaxonomicNode):
         children_name = [child.scientific_name for child in self.children]
 
         return (
+            f"ID: {self.id}\n"
+            f"COL ID: {self.col_id}\n"
+            f"Parent ID: {self.parent_id}\n"
             f"Scientific Name: {self.scientific_name}\n"
             f"Common Name: {self.common_name}\n"
             f"Rank: {self.rank}\n"
