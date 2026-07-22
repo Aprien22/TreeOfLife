@@ -15,7 +15,7 @@ class Repository:
             """
             INSERT INTO taxa
             (
-                col_id, 
+                api_id, 
                 parent_id,
                 scientific_name,
                 common_name,
@@ -27,7 +27,7 @@ class Repository:
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
-                str(taxon.col_id) if taxon.col_id is not None else None,
+                str(taxon.api_id) if taxon.api_id is not None else None,
                 taxon.parent_id,
                 taxon.scientific_name,
                 taxon.common_name,
@@ -53,7 +53,7 @@ class Repository:
             """
             UPDATE taxa
             SET
-                col_id = ?,
+                api_id = ?,
                 parent_id = ?,
                 scientific_name = ?,
                 common_name = ?,
@@ -64,7 +64,7 @@ class Repository:
             WHERE id = ?;
             """,
             (
-                str(taxon.col_id) if taxon.col_id is not None else None,
+                str(taxon.api_id) if taxon.api_id is not None else None,
                 taxon.parent_id,
                 taxon.scientific_name,
                 taxon.common_name,
@@ -130,7 +130,7 @@ class Repository:
     def _row_to_taxon(self, row: sqlite3.Row) -> Taxon:
         return Taxon(
             id           = row["id"],
-            col_id          = row["col_id"],
+            api_id          = row["api_id"],
             parent_id       = row["parent_id"],
             scientific_name = row["scientific_name"],
             common_name     = row["common_name"],

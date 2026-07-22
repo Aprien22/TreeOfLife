@@ -5,8 +5,8 @@ from typing import Dict, List
 
 from taxonomy.taxon import Taxon
 from taxonomy.taxonomy import Taxonomy
-from taxonomy.environment import Habitat
-from taxonomy.environment import GeographicRegion
+from environment.environment import Habitat
+from environment.environment import GeographicRegion
 from taxonomy.taxonomic_node import TaxonomicNode
 from taxonomy.relationship import Relationship
 from taxonomy.relationship_type import RelationshipType

@@ -7,7 +7,7 @@ class Taxon(TaxonomicNode):
     def __init__(
             self,
             id: int | None = None, 
-            col_id: str | None = None, 
+            api_id: str | None = None, 
             parent_id: int | None = None, 
             scientific_name: str = "", 
             common_name: str = "", 
@@ -22,7 +22,7 @@ class Taxon(TaxonomicNode):
         super().__init__(name=scientific_name)
 
         self.id = id
-        self.col_id = col_id
+        self.api_id = api_id
         self.parent_id = parent_id
         self.scientific_name = scientific_name
         self.common_name = common_name
@@ -41,7 +41,7 @@ class Taxon(TaxonomicNode):
 
         return (
             f"ID: {self.id}\n"
-            f"COL ID: {self.col_id}\n"
+            f"GBIF ID: {self.api_id}\n"
             f"Parent ID: {self.parent_id}\n"
             f"Scientific Name: {self.scientific_name}\n"
             f"Common Name: {self.common_name}\n"

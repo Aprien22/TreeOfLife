@@ -18,8 +18,8 @@ from taxonomy.visualization import print_lineage, print_tree, print_list_results
 from taxonomy.loader import load_taxonomy, load_habitats, load_relationships, load_geograhpic_region
 from taxonomy.relationship_type import RelationshipType
 from taxonomy.relationships import connect
-from taxonomy.environment import Habitat
-from taxonomy.environment import GeographicRegion
+from environment.environment import Habitat
+from environment.environment import GeographicRegion
 
 # 1. Load Files (Taxonomy, Environment)
 taxonomy = load_taxonomy("data/enrich_taxonomy.json")

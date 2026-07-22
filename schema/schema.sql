@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS taxa (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    col_id TEXT UNIQUE,
-    parent_id INTEGER,
+    api_id TEXT UNIQUE,
+    parent_id TEXT,
     scientific_name TEXT NOT NULL,
     common_name TEXT,
     rank TEXT NOT NULL,

@@ -8,13 +8,9 @@ from taxonomy.taxonomy import Taxonomy
 from taxonomy.visualization import print_tree, print_lineage
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# SETUP
-# ─────────────────────────────────────────────────────────────────────────────
 database = Database("database/tree_of_life.db")
 repository = Repository(database)
 
-# Start with a clean slate every run so tests are always repeatable
 repository.clear_table()
 print("Table cleared.\n")
 
@@ -132,9 +128,6 @@ panthera.add_child(panthera_leo)
 
 print_tree(life)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 2. SAVE THE WHOLE TREE WITH ONE CALL (insert_taxon_tree)
-# ─────────────────────────────────────────────────────────────────────────────
 print("\n─── Saving tree to database ───")
 repository.insert_taxon_tree(life)
 print("Tree saved.")
