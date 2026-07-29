@@ -6,7 +6,6 @@ class Taxon(TaxonomicNode):
 
     def __init__(
             self,
-            id: int | None = None, 
             api_id: str | None = None, 
             parent_id: int | None = None, 
             scientific_name: str = "", 
@@ -21,7 +20,6 @@ class Taxon(TaxonomicNode):
         
         super().__init__(name=scientific_name)
 
-        self.id = id
         self.api_id = api_id
         self.parent_id = parent_id
         self.scientific_name = scientific_name
@@ -40,7 +38,6 @@ class Taxon(TaxonomicNode):
         children_name = [child.scientific_name for child in self.children]
 
         return (
-            f"ID: {self.id}\n"
             f"GBIF ID: {self.api_id}\n"
             f"Parent ID: {self.parent_id}\n"
             f"Scientific Name: {self.scientific_name}\n"
@@ -100,3 +97,14 @@ class Taxon(TaxonomicNode):
             current_taxon = current_taxon.parent
 
         return current_taxon
+    
+    def _attach_child(self, child: "Taxon") -> None:
+        """Attach a child without validation.
+
+        Intended for reconstructing trees from trusted sources
+        such as SQLite or an external taxonomy API.
+        """
+
+        if child not in self.children:
+            child.parent = self
+            self.children.append(child)

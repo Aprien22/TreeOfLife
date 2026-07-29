@@ -8,7 +8,7 @@ from taxonomy.taxonomy import Taxonomy
 from taxonomy.visualization import print_tree
 
 def test_gbif_loader():
-    PANTHERA_GENUS_ID = "9703"
+    PROCYONIDAE = "5311"
 
     print("--- Initializing Test Database ---")
     database = Database("database/tree_of_life.db")
@@ -17,27 +17,11 @@ def test_gbif_loader():
     repository.clear_table()
 
     print("\n--- Initializing GBIF Loader ---")
-    loader = GBIFLoader(rate_limit=0.2, depth_limit=None)
+    loader = GBIFLoader(rate_limit=0.1, depth_limit=None)
 
-    print(f"\n--- Loading Genus Panthera (ID: {PANTHERA_GENUS_ID}) and its children ---")
-    root = loader.load(PANTHERA_GENUS_ID, repository)
-
-    if root:
-        print("\n--- Verifying Reconstructed Tree in Memory ---")
-        print(f"Root: {root.scientific_name} ({root.rank})")
-        print(f"Number of direct children: {len(root.children)}")
-        for child in root.children:
-            print(f"  - {child.scientific_name} ({child.common_name or 'No common name'})")
-        
-        db_results = repository.get_taxon_by_name("Panthera leo")
-        if db_results:
-            print("\nRetrieved Panthera leo from Database:")
-            print(db_results[0])
-        else:
-            print("\nWarning: Could not find Panthera leo in the database.")
-    else:
-        print("\nError: Failed to load tree.")
-
+    print(f"\n--- Loading Family PROCYONIDAE (ID: {PROCYONIDAE}) and its children ---")
+    loader.load(PROCYONIDAE, repository)
+    root = repository.get_taxonomy_tree()
     
     taxonomy = Taxonomy(root)
     print(root)

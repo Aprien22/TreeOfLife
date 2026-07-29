@@ -38,7 +38,6 @@ class Repository:
             ),
 
         )
-        taxon.id = cursor.lastrowid
 
         connection.commit()
 
@@ -53,7 +52,6 @@ class Repository:
             """
             UPDATE taxa
             SET
-                api_id = ?,
                 parent_id = ?,
                 scientific_name = ?,
                 common_name = ?,
@@ -61,10 +59,9 @@ class Repository:
                 rank_order = ?,
                 description =?,
                 extinct = ?
-            WHERE id = ?;
+            WHERE api_id = ?;
             """,
             (
-                str(taxon.api_id) if taxon.api_id is not None else None,
                 taxon.parent_id,
                 taxon.scientific_name,
                 taxon.common_name,
@@ -72,13 +69,13 @@ class Repository:
                 taxon.rank_order,
                 taxon.description,
                 taxon.extinct,
-                taxon.id
+                str(taxon.api_id) if taxon.api_id is not None else None,
             ),
         )
 
         connection.commit()
 
-    def delete_taxon(self, taxon_id: int):
+    def delete_taxon(self, api_id: int):
         connection = self.database.connect()
 
         cursor = connection.cursor()
@@ -86,9 +83,9 @@ class Repository:
         cursor.execute(
             """
             DELETE FROM taxa
-            WHERE id = ?;
+            WHERE api_id = ?;
             """,
-            (taxon_id, )
+            (api_id, )
         )
     
         connection.commit()
@@ -110,7 +107,7 @@ class Repository:
         
         return [self._row_to_taxon(row) for row in rows] if rows else None
     
-    def get_taxon_by_id(self, given_id: int) -> Taxon | None:
+    def get_taxon_by_api_id(self, api_id: int) -> Taxon | None:
         connection = self.database.connect()
         
         cursor = connection.cursor()
@@ -118,9 +115,9 @@ class Repository:
             """
             SELECT * 
             FROM taxa 
-            WHERE id = ?;
+            WHERE api_id = ?;
             """,
-            (given_id,)
+            (api_id,)
         )
         
         row = cursor.fetchone()
@@ -129,7 +126,6 @@ class Repository:
     
     def _row_to_taxon(self, row: sqlite3.Row) -> Taxon:
         return Taxon(
-            id           = row["id"],
             api_id          = row["api_id"],
             parent_id       = row["parent_id"],
             scientific_name = row["scientific_name"],
@@ -150,13 +146,6 @@ class Repository:
 
     def insert_taxon_tree(self, taxon: Taxon) -> None:
         """Recursively inserts a Taxon and all of its descendants, setting parent_id correctly."""
-        # Resolve parent_id from the parent object reference if it exists
-        if taxon.parent is not None:
-            if taxon.parent.id is None:
-                # Parent hasn't been saved yet — save it first to get its DB id
-                self.insert_taxon_tree(taxon.parent)
-            taxon.parent_id = taxon.parent.id
-
         # Insert or update the current node
         if taxon.id is None:
             self.insert_taxon(taxon)
@@ -178,7 +167,7 @@ class Repository:
         if not rows:
             return None
     
-        taxa_map = {row["id"]: self._row_to_taxon(row) for row in rows}
+        taxa_map = {row["api_id"]: self._row_to_taxon(row) for row in rows}
 
         root: Taxon | None = None
 
@@ -186,7 +175,7 @@ class Repository:
             if taxon.parent_id is not None:
                 parent = taxa_map.get(taxon.parent_id)
                 if parent:
-                    parent.add_child(taxon)
+                    parent._attach_child(taxon)
             else:
                 root = taxon
         

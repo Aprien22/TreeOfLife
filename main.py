@@ -15,27 +15,16 @@ from taxonomy.statistics import (count_total_taxa,
                                 get_average_lineage_length
                             )
 from taxonomy.visualization import print_lineage, print_tree, print_list_results, print_by_rank_statistics, print_relationships
-from taxonomy.loader import load_taxonomy, load_habitats, load_relationships, load_geograhpic_region
-from taxonomy.relationship_type import RelationshipType
-from taxonomy.relationships import connect
-from environment.environment import Habitat
-from environment.environment import GeographicRegion
+from taxonomy.database import Database
+from taxonomy.repository import Repository
+from taxonomy.api_loader import GBIFLoader
+from taxonomy.taxonomy import Taxonomy
 
-# 1. Load Files (Taxonomy, Environment)
-taxonomy = load_taxonomy("data/enrich_taxonomy.json")
-root = taxonomy.root
+database = Database("database/tree_of_life.db")
+repository = Repository(database)
 
-habitats = load_habitats("data/habitat.json")
-geographic_regions = load_geograhpic_region("data/geography.json")
-
-# 2. Build Node Lookup (Taxa + Habitats + Regions)
-taxonomy_table = {t.scientific_name.lower(): t for t in taxonomy.get_descendants(root)}
-taxonomy_table.update(habitats)
-taxonomy_table.update(geographic_regions)
-
-# 3. Load Relationships
-load_relationships("data/relationships.csv", taxonomy_table)
-
+root = repository.get_taxonomy_tree()
+taxonomy = Taxonomy(root)
 
 def print_menu():
     print("\n" + "=" * 50)

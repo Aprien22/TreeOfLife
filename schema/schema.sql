@@ -1,6 +1,5 @@
 CREATE TABLE IF NOT EXISTS taxa (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    api_id TEXT UNIQUE,
+    api_id TEXT PRIMARY KEY,
     parent_id TEXT,
     scientific_name TEXT NOT NULL,
     common_name TEXT,
@@ -10,6 +9,6 @@ CREATE TABLE IF NOT EXISTS taxa (
     extinct BOOLEAN NOT NULL DEFAULT FALSE,
 
     FOREIGN KEY(parent_id)
-        REFERENCES taxa(id)
+        REFERENCES taxa(api_id)
         ON DELETE CASCADE
 );

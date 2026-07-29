@@ -11,30 +11,35 @@ class APILoader(ABC):
         self.rate_limit = rate_limit
         self.depth_limit = depth_limit
 
-    def fetch_subtree(self, root_api_id) -> tuple[dict, dict]:
-        taxon_map = {}
-        parent_map = {}
-        depth_map = {}
-
+    def fetch_subtree(self, root_api_id, repository: Repository) -> None:
         queue = deque([(root_api_id, 0)])
+        visited = set()
 
         while queue:
             current_id, depth = queue.popleft()
+            is_root = (current_id == root_api_id)
 
-            if current_id in taxon_map:
+            if current_id in visited:
                 continue
 
+            visited.add(current_id)
+            
             if self.depth_limit is not None and depth > self.depth_limit:
                 continue 
 
             record = self.fetch_taxon(current_id)
+
+            if not self.should_import(record):
+                continue
+
             taxon = self.map_record_to_taxon(record)
+            if current_id == root_api_id:
+                taxon.parent_id = None
             self.enrich_taxon(taxon, record)
 
-            taxon_map[current_id] = taxon
-            parent_key = self.get_parent_id(record)
-            parent_map[current_id] = str(parent_key) if parent_key is not None else None
-            depth_map[current_id] = depth
+
+            repository.insert_taxon(taxon)
+
 
             time.sleep(self.rate_limit)
 
@@ -42,39 +47,17 @@ class APILoader(ABC):
             for child_id in children_ids:
                 queue.append((child_id, depth + 1))
 
-        return taxon_map, parent_map
 
-    def link_tree(self, taxon_map: dict, parent_map: dict) -> Taxon | None:
-        root = None
+    def load(self, root_api_id: str, repository: Repository):
+        print("Clearing current table...")
+        repository.clear_table()
 
-        for api_id, taxon in taxon_map.items():
-            parent_api_id = parent_map.get(api_id)
-
-            if parent_api_id is None or parent_api_id not in taxon_map:
-                root = taxon
-                continue
-
-            parent_taxon = taxon_map[parent_api_id]
-            parent_taxon.add_child(taxon)
-
-        return root
-
-    def load(self, root_api_id: str, repository: Repository) -> Taxon | None:
         print("Fetching taxa from API...")
-        taxon_map, parent_map = self.fetch_subtree(root_api_id)
-        print(f"Fetched {len(taxon_map)} taxa.")
-
-        print("Linking Tree in Memory...")
-        root = self.link_tree(taxon_map, parent_map)
+        self.fetch_subtree(root_api_id, repository)
 
         print("Saving to Database...")
-        repository.clear_table()
-        repository.insert_taxon_tree(root)
-
 
         print("Done!")
-        # print(f"Done. Total Saved {repository.count()}") # Add count method in repository.
-        return root
 
     @abstractmethod
     def fetch_taxon(self, api_id: str) -> dict:
@@ -95,6 +78,11 @@ class APILoader(ABC):
     @abstractmethod
     def enrich_taxon(self, taxon: Taxon, record: dict) -> None:
         """ Populate additional information on an already-created Taxon."""
+        pass
+
+    @abstractmethod
+    def should_import(self, record: dict) -> bool:
+        """Return True if this record should be imported."""
         pass
 
 RANK_ORDER_MAP = {
@@ -153,10 +141,12 @@ class GBIFLoader(APILoader):
         return ids
         
     def map_record_to_taxon(self, record: dict) -> Taxon | None:
+        parent = self.get_parent_id(record)
         rank = record.get("rank", "").upper()
 
         return Taxon(
             api_id                  = str(record["key"]),
+            parent_id               = parent,
             scientific_name         = record.get("canonicalName", ""),
             common_name             = record.get("vernacularName", ""),
             rank                    = rank.capitalize(),
@@ -168,6 +158,18 @@ class GBIFLoader(APILoader):
     def get_parent_id(self, record: dict) -> str | None:
         parent_key = record.get("parentKey")
         return str(parent_key) if parent_key is not None else None
+    
+    def should_import(self, record: dict) -> bool:
+        VALID_RANKS = set(RANK_ORDER_MAP.keys()) - {"ROOT"}
+        
+        if record.get("taxonomicStatus") != "ACCEPTED":
+            return False 
+        
+        rank = record.get("rank", "").upper()
+        if rank not in VALID_RANKS:
+            return False 
+        
+        return True
     
     def enrich_taxon(self, taxon: Taxon, record: dict):
         usage_key = record["key"]
