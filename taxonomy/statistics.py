@@ -136,3 +136,5 @@ def _sum_lineage_length(root: Taxon, depth: int) -> int:
         total_leaves = total_leaves+ leaves_count
 
     return (total_length, total_leaves)
+
+    

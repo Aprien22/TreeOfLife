@@ -4,16 +4,6 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 from taxonomy.taxon import Taxon
 from taxonomy.taxonomy import Taxonomy
-from taxonomy.statistics import (count_total_taxa, 
-                                count_by_rank, 
-                                count_extinct_by_rank, 
-                                get_leaves_count, 
-                                get_max_depth, 
-                                count_internal_taxa,
-                                get_average_branching_factor,
-                                get_deepest_lineage,
-                                get_average_lineage_length
-                            )
 from taxonomy.visualization import print_lineage, print_tree, print_list_results, print_by_rank_statistics, print_relationships
 from taxonomy.database import Database
 from taxonomy.repository import Repository
@@ -23,8 +13,7 @@ from taxonomy.taxonomy import Taxonomy
 database = Database("database/tree_of_life.db")
 repository = Repository(database)
 
-root = repository.get_taxonomy_tree()
-taxonomy = Taxonomy(root)
+taxonomy = Taxonomy(repository)
 
 def print_menu():
     print("\n" + "=" * 50)
@@ -47,7 +36,7 @@ def cli_menu():
         
         if choice == "1":
             print("\n--- TAXONOMY TREE ---")
-            print_tree(root)
+            print_tree(taxonomy)
             
         elif choice == "2":
             query = input("\nEnter scientific or common name to search: ").strip()
@@ -62,8 +51,6 @@ def cli_menu():
                 ancestors = taxonomy.get_ancestors(taxon)
                 print_lineage(ancestors)
                 
-                print("\n--- RELATIONSHIPS ---")
-                print_relationships(taxon)
             else:
                 print(f"\nTaxon '{query}' not found.")
                 
@@ -71,22 +58,23 @@ def cli_menu():
             print("\n" + "-" * 40)
             print(" TAXONOMY STATISTICS")
             print("-" * 40)
-            print(f"Total Taxa Count           : {count_total_taxa(root)}")
-            print(f"Leaves (Terminal Taxa)     : {get_leaves_count(root)}")
-            print(f"Max Evolutionary Depth     : {get_max_depth(root)}")
-            print(f"Internal Nodes             : {count_internal_taxa(root)}")
-            print(f"Average Branching Factor   : {get_average_branching_factor(root):.2f}")
-            print(f"Average Lineage Length     : {get_average_lineage_length(root):.2f}")
+            print(f"Total Taxa Count           : {taxonomy.count_total_taxa()}")
+            print(f"Leaves (Terminal Taxa)     : {taxonomy.get_leaves_count()}")
+            print(f"Max Evolutionary Depth     : {taxonomy.get_max_depth()}")
+            print(f"Internal Nodes             : {taxonomy.count_internal_taxa()}")
+            print(f"Average Branching Factor   : {taxonomy.get_average_branching_factor():.2f}")
+            print(f"Average Lineage Length     : {taxonomy.get_average_lineage_length():.2f}")
             
             print("\nDeepest Evolutionary Lineage:")
-            print_lineage(get_deepest_lineage(root))
+            print_lineage(taxonomy.get_deepest_lineage())
             
             print("\nTaxa counts by Rank:")
-            print_by_rank_statistics(count_by_rank(root))
+            print_by_rank_statistics(taxonomy.count_by_rank())
             
             print("Extinct taxa counts by Rank:")
-            print_by_rank_statistics(count_extinct_by_rank(root))
+            print_by_rank_statistics(taxonomy.count_extinct_by_rank())
             
+
         elif choice == "4":
             rank = input("\nEnter rank to filter (e.g., Domain, Kingdom, Phylum, Class, Order, Family, Genus, Species): ").strip()
             results = taxonomy.filter_by_rank(rank)
